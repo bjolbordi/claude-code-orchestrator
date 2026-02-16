@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+.turbo/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+.agent-logs/
+*.log
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+mongodb_data/
+redis_data/
+minio_data/
