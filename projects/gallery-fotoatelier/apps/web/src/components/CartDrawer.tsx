@@ -1,10 +1,12 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/lib/store';
 import { useTranslation, useCurrency } from '@/hooks/useTranslation';
 
 const CartDrawer: React.FC = () => {
+  const navigate = useNavigate();
   const { items, isOpen, toggleCart, removeItem, updateQuantity, subtotal } =
     useCartStore();
   const { t, localize } = useTranslation();
@@ -127,7 +129,13 @@ const CartDrawer: React.FC = () => {
                     {formatPrice(subtotal())}
                   </span>
                 </div>
-                <button className="w-full py-5 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-[0.3em] rounded-2xl hover:opacity-90 active:scale-95 transition-all">
+                <button
+                  onClick={() => {
+                    toggleCart();
+                    navigate('/checkout');
+                  }}
+                  className="w-full py-5 bg-black dark:bg-white text-white dark:text-black text-xs font-bold uppercase tracking-[0.3em] rounded-2xl hover:opacity-90 active:scale-95 transition-all"
+                >
                   {t.cart.checkout}
                 </button>
               </div>

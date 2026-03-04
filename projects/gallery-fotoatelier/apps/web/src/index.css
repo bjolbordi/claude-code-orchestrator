@@ -2,16 +2,130 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Noto Sans Georgian', sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Hide scrollbar for horizontal scroll areas */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 .font-syncopate {
-  font-family: 'Syncopate', sans-serif;
+  font-family: 'Syncopate', 'Noto Serif Georgian', sans-serif;
+}
+
+/* Dedicated Georgian font classes */
+.font-georgian {
+  font-family: 'Noto Sans Georgian', 'Outfit', sans-serif;
+}
+
+.font-georgian-display {
+  font-family: 'BPG Nino Mtavruli', 'Noto Serif Georgian', sans-serif;
+}
+
+/* ── Georgian language refinements ── */
+/* Active when lang="ka" on <html> */
+
+/* Body text: clean Noto Sans Georgian */
+.lang-ka body {
+  font-family: 'Noto Sans Georgian', 'Outfit', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Display headings: BPG Nino Mtavruli — bold, geometric, gallery-style */
+.lang-ka .font-syncopate {
+  font-family: 'BPG Nino Mtavruli', 'BPG ExtraSquare', 'Noto Serif Georgian', sans-serif;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+}
+
+/* Logo brand — always Syncopate, immune to all Georgian overrides */
+.logo-brand,
+.lang-ka .logo-brand,
+.lang-ka h1.logo-brand,
+.lang-ka h2.logo-brand,
+.lang-ka span.logo-brand {
+  font-family: 'Syncopate', sans-serif !important;
+  letter-spacing: -0.05em !important;
+  font-weight: 700 !important;
+}
+
+/* Georgian titles — keep same size as English, just adjust tracking */
+.lang-ka h1.font-syncopate {
+  letter-spacing: -0.03em;
+}
+
+/* Georgian uppercase tracking — tighter since characters are wider */
+.lang-ka [class*="tracking-tighter"] {
+  letter-spacing: -0.02em;
+}
+
+.lang-ka [class*="tracking-tight"] {
+  letter-spacing: 0;
+}
+
+/* Better line-height for Georgian readability */
+.lang-ka p,
+.lang-ka span:not(.logo-brand),
+.lang-ka li {
+  line-height: 1.75;
+}
+
+/* Georgian body text: scale down for minimalist feel (exclude logo-brand) */
+.lang-ka .text-base:not(.logo-brand) {
+  font-size: 0.875rem;
+}
+.lang-ka .text-lg:not(.logo-brand) {
+  font-size: 0.9375rem;
+}
+.lang-ka .text-xl:not(.logo-brand) {
+  font-size: 1rem;
+}
+.lang-ka .sm\:text-lg:not(.logo-brand) {
+  font-size: 0.9375rem;
+}
+.lang-ka .md\:text-xl:not(.logo-brand) {
+  font-size: 1rem;
+}
+.lang-ka .text-sm:not(.logo-brand) {
+  font-size: 0.8125rem;
+}
+
+/* Georgian headings: slightly smaller and lighter */
+.lang-ka h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.lang-ka h2 {
+  font-weight: 700;
+}
+
+/* Georgian font weight: thinner for elegance */
+.lang-ka .font-light {
+  font-weight: 300;
+  opacity: 0.85;
+}
+
+/* Small labels and badges — use clean Noto Sans Georgian */
+.lang-ka [class*="text-\\[8px\\]"],
+.lang-ka [class*="text-\\[9px\\]"],
+.lang-ka [class*="text-\\[10px\\]"],
+.lang-ka [class*="text-\\[11px\\]"] {
+  font-family: 'Noto Sans Georgian', 'Outfit', sans-serif;
+  letter-spacing: 0.04em;
 }
 
 ::-webkit-scrollbar {

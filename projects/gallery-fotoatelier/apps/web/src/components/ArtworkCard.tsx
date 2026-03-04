@@ -1,9 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Heart } from 'lucide-react';
 import type { Artwork } from '@/types';
 import { useTranslation, useCurrency } from '@/hooks/useTranslation';
 import { useCartStore } from '@/lib/store';
+import { useUserStore } from '@/lib/user-store';
 
 interface ArtworkCardProps {
   artwork: Artwork;
@@ -11,9 +13,17 @@ interface ArtworkCardProps {
 
 const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork }) => {
   const navigate = useNavigate();
-  const { localize } = useTranslation();
+  const { t, localize } = useTranslation();
   const { formatPrice } = useCurrency();
   const addItem = useCartStore((s) => s.addItem);
+  const currentUser = useUserStore((s) => s.currentUser);
+  const toggleWishlist = useUserStore((s) => s.toggleWishlist);
+  const toggleGuestWishlist = useUserStore((s) => s.toggleGuestWishlist);
+  const guestWishlist = useUserStore((s) => s.guestWishlist);
+
+  const wishlisted = currentUser
+    ? currentUser.wishlist.includes(artwork._id)
+    : guestWishlist.includes(artwork._id);
 
   const artistName =
     typeof artwork.artist === 'string'
@@ -38,9 +48,28 @@ const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork }) => {
             e.stopPropagation();
             addItem(artwork, 'unframed');
           }}
-          className="absolute bottom-3 left-3 right-3 py-2 bg-white/90 dark:bg-black/90 backdrop-blur-md text-black dark:text-white rounded-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all font-bold uppercase tracking-widest text-[8px] shadow-lg"
+          className="absolute bottom-3 left-3 right-3 py-2 bg-white/90 dark:bg-black/90 backdrop-blur-md text-black dark:text-white rounded-lg opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all font-bold uppercase tracking-widest text-[8px] shadow-lg"
         >
           Add to Cart
+        </button>
+
+        {/* Wishlist heart */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            if (currentUser) {
+              toggleWishlist(artwork._id);
+            } else {
+              toggleGuestWishlist(artwork._id);
+            }
+          }}
+          className={`absolute top-3 right-3 w-8 h-8 rounded-full backdrop-blur-sm flex items-center justify-center transition-all z-10 ${
+            wishlisted
+              ? 'bg-red-500/90 text-white shadow-md'
+              : 'bg-white/70 dark:bg-black/70 text-black/40 dark:text-white/40 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 hover:text-red-500'
+          }`}
+        >
+          <Heart size={14} fill={wishlisted ? 'currentColor' : 'none'} />
         </button>
 
         {artwork.rarity === 'unique' && (

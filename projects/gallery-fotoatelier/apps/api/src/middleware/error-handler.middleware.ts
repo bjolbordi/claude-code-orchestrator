@@ -9,7 +9,7 @@
 
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
-import { AppError } from './app-error.template';
+import { AppError } from '@gallery-fotoatelier/shared';
 // import { logger } from '../logger/logger.template';
 
 export function errorHandler(
@@ -59,7 +59,7 @@ export function errorHandler(
 
   // --- Handle Mongoose validation errors ---
   if (err.name === 'ValidationError') {
-    const mongooseErr = err as { errors: Record<string, { message: string }> };
+    const mongooseErr = err as unknown as { errors: Record<string, { message: string }> };
     const details = Object.entries(mongooseErr.errors).map(([field, e]) => ({
       field,
       message: e.message,

@@ -111,15 +111,31 @@ interface AppState {
   isDarkMode: boolean;
   language: Language;
   currency: Currency;
+  exchangeRate: number;
+  exchangeRateDate: string;
   toggleTheme: () => void;
   setLanguage: (lang: Language) => void;
   setCurrency: (cur: Currency) => void;
+  setExchangeRate: (rate: number, date?: string) => void;
+}
+
+function loadCachedRate(): number {
+  try {
+    const raw = localStorage.getItem('gallery-nbg-rate');
+    if (raw) {
+      const { rate } = JSON.parse(raw) as { rate: number };
+      if (typeof rate === 'number' && rate > 0) return rate;
+    }
+  } catch { /* use fallback */ }
+  return 2.67;
 }
 
 export const useAppStore = create<AppState>((set) => ({
   isDarkMode: localStorage.getItem('gallery-theme') === 'dark',
   language: (localStorage.getItem('gallery-lang') as Language) || 'en',
   currency: (localStorage.getItem('gallery-currency') as Currency) || 'USD',
+  exchangeRate: loadCachedRate(),
+  exchangeRateDate: '',
 
   toggleTheme: () =>
     set((state) => {
@@ -142,4 +158,6 @@ export const useAppStore = create<AppState>((set) => ({
     localStorage.setItem('gallery-currency', cur);
     set({ currency: cur });
   },
+
+  setExchangeRate: (rate, date) => set({ exchangeRate: rate, exchangeRateDate: date || '' }),
 }));

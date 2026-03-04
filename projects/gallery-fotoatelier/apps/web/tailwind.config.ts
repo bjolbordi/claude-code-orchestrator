@@ -6,8 +6,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        syncopate: ['Syncopate', 'sans-serif'],
-        outfit: ['Outfit', 'sans-serif'],
+        syncopate: ['Syncopate', "'Noto Serif Georgian'", 'sans-serif'],
+        outfit: ['Outfit', "'Noto Sans Georgian'", 'sans-serif'],
+        georgian: ["'Noto Sans Georgian'", 'Outfit', 'sans-serif'],
+        'georgian-display': ["'BPG Nino Mtavruli'", "'BPG ExtraSquare'", "'Noto Serif Georgian'", 'sans-serif'],
       },
       keyframes: {
         shimmer: {

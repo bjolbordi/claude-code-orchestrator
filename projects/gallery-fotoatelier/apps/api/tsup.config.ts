@@ -1,0 +1,8 @@
+import { defineConfig } from 'tsup';
+
+export default defineConfig({
+  entry: ['src/server.ts'],
+  format: ['cjs'],
+  noExternal: ['@gallery-fotoatelier/shared', '@gallery-fotoatelier/database'],
+  clean: true,
+});

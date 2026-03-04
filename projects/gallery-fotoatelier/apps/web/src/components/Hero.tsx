@@ -1,19 +1,22 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useAppStore } from '@/lib/store';
+import { useAdminStore } from '@/lib/admin-store';
 import { useTranslation } from '@/hooks/useTranslation';
 
 const Hero: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useAppStore((s) => s.isDarkMode);
-  const { t } = useTranslation();
+  const heroContent = useAdminStore((s) => s.settings?.heroContent);
+  const { t, localize } = useTranslation();
   const { scrollY } = useScroll();
 
   const y = useTransform(scrollY, [0, 800], [0, 300]);
   const opacity = useTransform(scrollY, [0, 400], [1, 0]);
   const scale = useTransform(scrollY, [0, 1000], [1, 0.9]);
 
-  const title = 'FOTOATELIER';
+  const title = heroContent?.title || 'FOTOATELIER';
+  const subtitle = localize(heroContent?.subtitle) || 'Fine Art Photography Gallery';
   const letters = title.split('');
 
   return (
@@ -48,7 +51,7 @@ const Hero: React.FC = () => {
                 delay: i * 0.06,
                 ease: [0.76, 0, 0.24, 1],
               }}
-              className="text-[10vw] md:text-[8vw] font-syncopate font-bold text-black dark:text-white tracking-tight leading-none inline-block uppercase transition-colors duration-700"
+              className="text-[10vw] md:text-[8vw] font-syncopate font-bold text-black dark:text-white tracking-tight leading-none inline-block uppercase transition-colors duration-700 logo-brand"
             >
               {letter}
             </motion.span>
@@ -59,19 +62,19 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, letterSpacing: '1em' }}
           animate={{ opacity: 0.3, letterSpacing: '0.8em' }}
           transition={{ delay: 1, duration: 2 }}
-          className="mt-6 text-[9px] md:text-xs font-bold uppercase text-black dark:text-white transition-colors duration-700"
+          className="mt-6 text-[9px] md:text-xs font-bold uppercase text-black dark:text-white transition-colors duration-700 logo-brand"
         >
-          {t.hero.subtitle}
+          {subtitle}
         </motion.div>
       </motion.div>
 
       <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-30 opacity-40"
+        className="absolute bottom-24 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-30 opacity-40"
         animate={{ y: [0, 5, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
         <div className="w-px h-10 bg-black/10 dark:bg-white/10" />
-        <span className="text-[8px] font-bold uppercase tracking-[0.6em] text-black dark:text-white">
+        <span className="text-[8px] font-bold uppercase tracking-[0.6em] pr-[0.6em] text-black dark:text-white">
           {t.hero.explore}
         </span>
       </motion.div>

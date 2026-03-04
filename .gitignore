@@ -42,3 +42,4 @@ blob-report/
 # Temp
 tmp/
 .tmp/
+ssh-key-digitalocean.txt

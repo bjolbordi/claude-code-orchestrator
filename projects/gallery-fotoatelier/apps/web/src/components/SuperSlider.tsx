@@ -31,7 +31,7 @@ const SuperSlider: React.FC<SuperSliderProps> = ({ artworks }) => {
   return (
     <section className="relative h-[80vh] md:h-screen bg-[#fcfcfc] dark:bg-[#050505] flex flex-col md:flex-row overflow-hidden border-y border-black/5 dark:border-white/5 transition-colors duration-700">
       {/* Left Text Column */}
-      <div className="w-full md:w-[40%] h-1/2 md:h-full p-10 md:p-24 flex flex-col justify-center order-2 md:order-1 bg-white dark:bg-black relative z-10 transition-colors duration-700">
+      <div className="w-full md:w-[40%] h-1/2 md:h-full p-6 sm:p-10 md:p-24 flex flex-col justify-center order-2 md:order-1 bg-white dark:bg-black relative z-10 transition-colors duration-700">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={currentArt._id}
@@ -50,21 +50,38 @@ const SuperSlider: React.FC<SuperSliderProps> = ({ artworks }) => {
             <p className="text-lg text-black/40 dark:text-white/40 font-light max-w-sm leading-relaxed transition-colors duration-700">
               {localize(currentArt.description)}
             </p>
-            <button
-              onClick={() => navigate(`/artwork/${currentArt.slug}`)}
-              className="group flex items-center gap-4 text-black dark:text-white pt-4 transition-colors duration-700"
-            >
-              <div className="w-14 h-14 rounded-full border border-black/5 dark:border-white/5 flex items-center justify-center group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-all shadow-sm">
-                <MoveRight size={20} />
+            <div className="flex items-center gap-4 pt-4 flex-wrap">
+              <button
+                onClick={() => navigate(`/artwork/${currentArt.slug}`)}
+                className="group flex items-center gap-4 text-black dark:text-white transition-colors duration-700"
+              >
+                <div className="w-14 h-14 rounded-full border border-black/5 dark:border-white/5 flex items-center justify-center group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-all shadow-sm">
+                  <MoveRight size={20} />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-widest">
+                  View Details
+                </span>
+              </button>
+
+              <div className="flex gap-3 md:hidden ml-auto">
+                <button
+                  onClick={prev}
+                  className="w-10 h-10 rounded-full border border-black/5 dark:border-white/5 flex items-center justify-center text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  onClick={next}
+                  className="w-10 h-10 rounded-full border border-black/5 dark:border-white/5 flex items-center justify-center text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
+                >
+                  <ChevronRight size={16} />
+                </button>
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-widest">
-                View Details
-              </span>
-            </button>
+            </div>
           </motion.div>
         </AnimatePresence>
 
-        <div className="absolute bottom-10 left-10 md:left-24 flex gap-4">
+        <div className="absolute bottom-10 left-10 md:left-24 hidden md:flex gap-4">
           <button
             onClick={prev}
             className="w-12 h-12 rounded-full border border-black/5 dark:border-white/5 flex items-center justify-center text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"

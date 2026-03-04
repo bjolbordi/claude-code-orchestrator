@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ssh -i ~/.ssh/id_rsa_digitalocean root@167.172.98.114 \"rm -rf /var/www/gallery-fotoatelier/assets/*\")",
+      "Bash(scp -i ~/.ssh/id_rsa_digitalocean -r D:/dev/level2/projects/gallery-fotoatelier/apps/web/dist/* root@167.172.98.114:/var/www/gallery-fotoatelier/)"
+    ]
+  }
+}

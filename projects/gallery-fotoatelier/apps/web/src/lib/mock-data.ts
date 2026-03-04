@@ -2,7 +2,7 @@
  * Mock data for development — replaced by real API calls when backend is ready.
  * All prices are in cents (USD).
  */
-import type { Artwork, Artist, Exhibition, ArtFair, TeamMember } from '@/types';
+import type { Artwork, Artist, Exhibition, ArtFair, TeamMember, Category, DropshopCollection, NewsArticle } from '@/types';
 
 export const MOCK_ARTISTS: Artist[] = [
   {
@@ -43,6 +43,47 @@ export const MOCK_ARTISTS: Artist[] = [
   },
 ];
 
+export const MOCK_CATEGORIES: Category[] = [
+  {
+    _id: 'cat_landscape', name: { en: 'Landscape', ka: 'ლანდშაფტი' }, slug: 'landscape',
+    description: { en: 'Nature and landscape photography', ka: 'ბუნებისა და ლანდშაფტის ფოტოგრაფია' },
+    displayOrder: 1, isActive: true, subcategories: [
+      { _id: 'sub_mountain', name: { en: 'Mountain', ka: 'მთა' }, slug: 'mountain', parentCategoryId: 'cat_landscape', displayOrder: 1, isActive: true },
+      { _id: 'sub_coastal', name: { en: 'Coastal', ka: 'სანაპირო' }, slug: 'coastal', parentCategoryId: 'cat_landscape', displayOrder: 2, isActive: true },
+    ],
+  },
+  {
+    _id: 'cat_urban', name: { en: 'Urban', ka: 'ურბანული' }, slug: 'urban',
+    description: { en: 'City and street photography', ka: 'ქალაქისა და ქუჩის ფოტოგრაფია' },
+    displayOrder: 2, isActive: true, subcategories: [
+      { _id: 'sub_street', name: { en: 'Street', ka: 'ქუჩა' }, slug: 'street', parentCategoryId: 'cat_urban', displayOrder: 1, isActive: true },
+      { _id: 'sub_nightscape', name: { en: 'Nightscape', ka: 'ღამის ხედი' }, slug: 'nightscape', parentCategoryId: 'cat_urban', displayOrder: 2, isActive: true },
+    ],
+  },
+  {
+    _id: 'cat_abstract', name: { en: 'Abstract', ka: 'აბსტრაქტული' }, slug: 'abstract',
+    description: { en: 'Abstract and experimental art', ka: 'აბსტრაქტული და ექსპერიმენტული ხელოვნება' },
+    displayOrder: 3, isActive: true, subcategories: [],
+  },
+  {
+    _id: 'cat_architecture', name: { en: 'Architecture', ka: 'არქიტექტურა' }, slug: 'architecture',
+    description: { en: 'Architectural photography', ka: 'არქიტექტურული ფოტოგრაფია' },
+    displayOrder: 4, isActive: true, subcategories: [],
+  },
+  {
+    _id: 'cat_fineart', name: { en: 'Fine Art', ka: 'სახელოვნებო' }, slug: 'fine-art',
+    description: { en: 'Fine art photography and prints', ka: 'სახელოვნებო ფოტოგრაფია და ბეჭდვები' },
+    displayOrder: 5, isActive: true, subcategories: [
+      { _id: 'sub_portrait', name: { en: 'Portrait', ka: 'პორტრეტი' }, slug: 'portrait', parentCategoryId: 'cat_fineart', displayOrder: 1, isActive: true },
+    ],
+  },
+  {
+    _id: 'cat_giftcard', name: { en: 'Gift Cards', ka: 'სასაჩუქრე ბარათები' }, slug: 'gift-cards',
+    description: { en: 'Gift cards for art lovers', ka: 'სასაჩუქრე ბარათები ხელოვნების მოყვარულთათვის' },
+    displayOrder: 6, isActive: true, subcategories: [],
+  },
+];
+
 export const MOCK_ARTWORKS: Artwork[] = [
   {
     _id: 'w1',
@@ -56,7 +97,7 @@ export const MOCK_ARTWORKS: Artwork[] = [
       'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
       'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80',
     ],
-    category: 'Landscape',
+    category: 'Landscape', categoryId: 'cat_landscape', subcategoryId: 'sub_mountain',
     medium: { ka: 'არქივალური პიგმენტის ბეჭდვა', en: 'Archival Pigment Print' },
     year: 2024,
     dimensions: { width: 120, height: 80, unit: 'cm' },
@@ -82,7 +123,7 @@ export const MOCK_ARTWORKS: Artwork[] = [
     images: [
       'https://images.unsplash.com/photo-1633167606207-d840b5070fc2?auto=format&fit=crop&w=1600&q=80',
     ],
-    category: 'Urban',
+    category: 'Urban', categoryId: 'cat_urban', subcategoryId: 'sub_nightscape',
     medium: { ka: 'C-Print ალუმინზე', en: 'C-Print on Aluminum' },
     year: 2023,
     dimensions: { width: 100, height: 70, unit: 'cm' },
@@ -106,7 +147,7 @@ export const MOCK_ARTWORKS: Artwork[] = [
     images: [
       'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1600&q=80',
     ],
-    category: 'Abstract',
+    category: 'Abstract', categoryId: 'cat_abstract',
     medium: { ka: 'ლიმიტირებული ბეჭდვა', en: 'Limited Edition Print' },
     year: 2024,
     dimensions: { width: 60, height: 80, unit: 'cm' },
@@ -132,7 +173,7 @@ export const MOCK_ARTWORKS: Artwork[] = [
     images: [
       'https://images.unsplash.com/photo-1605106702734-205df224ecce?auto=format&fit=crop&w=1600&q=80',
     ],
-    category: 'Architecture',
+    category: 'Architecture', categoryId: 'cat_architecture',
     medium: { ka: 'ფოტოგრაფია', en: 'Photography' },
     year: 2024,
     dimensions: { width: 30, height: 40, unit: 'cm' },
@@ -157,7 +198,7 @@ export const MOCK_ARTWORKS: Artwork[] = [
       'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1581337204873-ef367ad8f0a1?auto=format&fit=crop&w=800&q=80',
     ],
-    category: 'Fine Art',
+    category: 'Fine Art', categoryId: 'cat_fineart',
     medium: { ka: 'არქივალური ჟიკლე ბეჭდვა', en: 'Archival Giclée Print' },
     year: 2024,
     dimensions: { width: 80, height: 60, unit: 'cm' },
@@ -183,7 +224,7 @@ export const MOCK_ARTWORKS: Artwork[] = [
       'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&w=800&q=80',
     ],
-    category: 'Abstract',
+    category: 'Abstract', categoryId: 'cat_abstract',
     medium: { ka: 'ლიმიტირებული ბეჭდვა', en: 'Limited Edition Print' },
     year: 2023,
     dimensions: { width: 50, height: 70, unit: 'cm' },
@@ -199,17 +240,144 @@ export const MOCK_ARTWORKS: Artwork[] = [
   },
 ];
 
+// Gift Card "artworks" — denomination-based via sizeVariants
+export const MOCK_GIFT_CARD_ARTWORKS: Artwork[] = [
+  {
+    _id: 'gc1',
+    title: { ka: 'Gallery Fotoatelier სასაჩუქრე ბარათი', en: 'Gallery Fotoatelier Gift Card' },
+    artist: 'Gallery Fotoatelier',
+    description: {
+      ka: 'იდეალური საჩუქარი ხელოვნების მოყვარულთათვის. გამოიყენეთ ნებისმიერი ნამუშევრის შესაძენად.',
+      en: 'The perfect gift for art lovers. Use it to purchase any artwork from our collection.',
+    },
+    images: [
+      'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=80',
+    ],
+    category: 'Gift Cards', categoryId: 'cat_giftcard',
+    medium: { ka: 'ციფრული სასაჩუქრე ბარათი', en: 'Digital Gift Card' },
+    year: 2026,
+    dimensions: { width: 0, height: 0, unit: 'cm' },
+    sizeClass: 'small',
+    price: { amount: 2500, currency: 'USD' },
+    rarity: 'open',
+    sizeVariants: [
+      { _id: 'gc1_25', label: { en: '$25', ka: '$25' }, dimensions: { width: 0, height: 0, unit: 'cm' }, priceCents: 2500 },
+      { _id: 'gc1_50', label: { en: '$50', ka: '$50' }, dimensions: { width: 0, height: 0, unit: 'cm' }, priceCents: 5000 },
+      { _id: 'gc1_100', label: { en: '$100', ka: '$100' }, dimensions: { width: 0, height: 0, unit: 'cm' }, priceCents: 10000 },
+      { _id: 'gc1_250', label: { en: '$250', ka: '$250' }, dimensions: { width: 0, height: 0, unit: 'cm' }, priceCents: 25000 },
+    ],
+    isForSale: true,
+    isFeatured: false,
+    viewCount: 45,
+    slug: 'gallery-gift-card',
+  },
+  {
+    _id: 'gc2',
+    title: { ka: 'პრემიუმ სასაჩუქრე ბარათი', en: 'Premium Gift Card' },
+    artist: 'Gallery Fotoatelier',
+    description: {
+      ka: 'პრემიუმ სასაჩუქრე ბარათი ექსკლუზიური კოლექციისთვის.',
+      en: 'Premium gift card for exclusive collection access.',
+    },
+    images: [
+      'https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=1200&q=80',
+    ],
+    category: 'Gift Cards', categoryId: 'cat_giftcard',
+    medium: { ka: 'ციფრული სასაჩუქრე ბარათი', en: 'Digital Gift Card' },
+    year: 2026,
+    dimensions: { width: 0, height: 0, unit: 'cm' },
+    sizeClass: 'small',
+    price: { amount: 50000, currency: 'USD' },
+    rarity: 'open',
+    sizeVariants: [
+      { _id: 'gc2_500', label: { en: '$500', ka: '$500' }, dimensions: { width: 0, height: 0, unit: 'cm' }, priceCents: 50000 },
+      { _id: 'gc2_1000', label: { en: '$1,000', ka: '$1,000' }, dimensions: { width: 0, height: 0, unit: 'cm' }, priceCents: 100000 },
+    ],
+    isForSale: true,
+    isFeatured: false,
+    viewCount: 22,
+    slug: 'premium-gift-card',
+  },
+];
+
+// Merge gift cards into main artworks array
+MOCK_ARTWORKS.push(...MOCK_GIFT_CARD_ARTWORKS);
+
+export const MOCK_DROPSHOP_COLLECTIONS: DropshopCollection[] = [
+  {
+    _id: 'ds1',
+    title: { ka: 'კავკასიის ჩრდილები', en: 'Shadows of Caucasus' },
+    description: {
+      ka: 'ნინო მაჭავარიანის ექსკლუზიური კოლექცია — 12 ლიმიტირებული ბეჭდვა, რომელიც კავკასიის მთების მისტიკურ სილამაზეს წარმოაჩენს.',
+      en: 'An exclusive collection by Nino Machavariani — 12 limited edition prints revealing the mystical beauty of the Caucasus mountains.',
+    },
+    artist: MOCK_ARTISTS[0]!,
+    coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=80',
+    ],
+    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-abstract-flowing-purple-and-blue-neon-liquid-27201-large.mp4',
+    artworkIds: ['w1', 'w5'],
+    releaseDate: '2026-03-01',
+    isActive: true,
+    slug: 'shadows-of-caucasus',
+  },
+  {
+    _id: 'ds2',
+    title: { ka: 'ურბანული პულსი', en: 'Urban Pulse' },
+    description: {
+      ka: 'გიორგი ბერიძის ახალი პროექტი — თბილისის ღამის ქალაქური ფოტოგრაფიის ექსკლუზიური სერია.',
+      en: "Giorgi Beridze's new project — an exclusive series of Tbilisi's nocturnal urban photography.",
+    },
+    artist: MOCK_ARTISTS[1]!,
+    coverImage: 'https://images.unsplash.com/photo-1633167606207-d840b5070fc2?auto=format&fit=crop&w=1600&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1633167606207-d840b5070fc2?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1200&q=80',
+    ],
+    artworkIds: ['w2', 'w3'],
+    releaseDate: '2026-04-15',
+    isActive: true,
+    slug: 'urban-pulse',
+  },
+  {
+    _id: 'ds3',
+    title: { ka: 'სულის პორტრეტი', en: 'Portrait of Soul' },
+    description: {
+      ka: 'თამარ ჯავახიშვილის ინტიმური პორტრეტების კოლექცია — ადამიანის სულის ვიზუალური ნარატივი.',
+      en: "Tamar Javakhishvili's intimate portrait collection — a visual narrative of the human soul.",
+    },
+    artist: MOCK_ARTISTS[2]!,
+    coverImage: 'https://images.unsplash.com/photo-1605106702734-205df224ecce?auto=format&fit=crop&w=1600&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1605106702734-205df224ecce?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=80',
+    ],
+    artworkIds: ['w4', 'w6'],
+    releaseDate: '2026-02-10',
+    isActive: true,
+    slug: 'portrait-of-soul',
+  },
+];
+
 export const MOCK_EXHIBITIONS: Exhibition[] = [
   {
     _id: 'e1',
     title: { ka: 'სინათლის მეტამორფოზა', en: 'Metamorphosis of Light' },
+    excerpt: { ka: '', en: '' },
     description: {
       ka: 'თანამედროვე ფოტოგრაფიის გამოფენა, სადაც სინათლე მთავარი პერსონაჟია.',
       en: 'Contemporary photography exhibition where light is the main character.',
     },
+    aboutArtist: { ka: '', en: '' },
     poster: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80',
     images: [
       'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1545987796-200d7e3b8671?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1574182245530-967d9b3831af?auto=format&fit=crop&w=1200&q=80',
     ],
     startDate: '2026-02-01',
     endDate: '2026-03-15',
@@ -221,12 +389,18 @@ export const MOCK_EXHIBITIONS: Exhibition[] = [
   {
     _id: 'e2',
     title: { ka: 'კავკასიის სულები', en: 'Souls of the Caucasus' },
+    excerpt: { ka: '', en: '' },
     description: {
       ka: 'პორტრეტების გამოფენა კავკასიის ხალხების შესახებ.',
       en: 'Portrait exhibition about the people of the Caucasus.',
     },
+    aboutArtist: { ka: '', en: '' },
     poster: 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=1200&q=80',
-    images: [],
+    images: [
+      'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1200&q=80',
+    ],
     startDate: '2026-04-01',
     endDate: '2026-05-15',
     location: { ka: 'Gallery Fotoatelier, თბილისი', en: 'Gallery Fotoatelier, Tbilisi' },
@@ -240,12 +414,18 @@ export const MOCK_ART_FAIRS: ArtFair[] = [
   {
     _id: 'af1',
     title: { ka: 'Tbilisi Art Fair 2026', en: 'Tbilisi Art Fair 2026' },
+    excerpt: { ka: '', en: '' },
     description: {
       ka: 'წლიური არტ ბაზრობა თბილისში, სადაც წარმოდგენილია საუკეთესო თანამედროვე ხელოვნება.',
       en: 'Annual art fair in Tbilisi featuring the best in contemporary art.',
     },
     poster: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
-    images: [],
+    images: [
+      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1577720643272-265f09367456?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1459908676235-d5f02a50184b?auto=format&fit=crop&w=1200&q=80',
+    ],
     startDate: '2026-05-20',
     endDate: '2026-05-25',
     location: { ka: 'ExpoGeorgia, თბილისი', en: 'ExpoGeorgia, Tbilisi' },
@@ -287,6 +467,66 @@ export const MOCK_TEAM: TeamMember[] = [
     },
     photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
     order: 3,
+  },
+];
+
+export const MOCK_NEWS: NewsArticle[] = [
+  {
+    _id: 'news_1',
+    title: {
+      en: 'Gallery Fotoatelier Opens New Exhibition Space',
+      ka: 'გალერეა ფოტოატელიე ახალ საგამოფენო სივრცეს ხსნის',
+    },
+    excerpt: {
+      en: 'We are thrilled to announce the opening of our expanded exhibition hall, doubling our capacity to showcase contemporary photography.',
+      ka: 'სიხარულით გაცნობებთ ჩვენი გაფართოებული საგამოფენო დარბაზის გახსნას, რაც ორმაგად გაზრდის თანამედროვე ფოტოგრაფიის ჩვენების შესაძლებლობას.',
+    },
+    content: {
+      en: 'Gallery Fotoatelier is proud to unveil its newly expanded exhibition space on Rustaveli Avenue. The renovation, which took six months to complete, adds 200 square meters of gallery space designed specifically for large-format photography installations.\n\nThe new wing features state-of-the-art lighting systems, climate control, and modular wall configurations that allow for versatile exhibition designs. The inaugural exhibition in the new space will feature works by Georgian and international photographers exploring themes of urban transformation.\n\n"This expansion represents our commitment to providing artists with the best possible environment to present their work," said the gallery director. "We believe that great art deserves great spaces."\n\nThe public opening celebration is scheduled for the first weekend of the month, with guided tours, artist talks, and a reception.',
+      ka: 'გალერეა ფოტოატელიე ამაყობს რუსთაველის გამზირზე ახლად გაფართოებული საგამოფენო სივრცის გახსნით. რენოვაცია, რომელსაც ექვსი თვე დასჭირდა, 200 კვადრატული მეტრის გალერეის სივრცეს ამატებს.\n\nახალი ფრთა აღჭურვილია თანამედროვე განათების სისტემებით, კლიმატ-კონტროლით და მოდულარული კედლის კონფიგურაციებით. სივრცეში პირველი გამოფენა წარმოადგენს ქართველი და საერთაშორისო ფოტოგრაფების ნამუშევრებს.\n\nსაჯარო გახსნის ზეიმი დაგეგმილია თვის პირველ შაბათ-კვირას.',
+    },
+    coverImage: 'https://images.unsplash.com/photo-1577720643272-265f09367456?auto=format&fit=crop&w=1200&q=80',
+    publishedAt: '2025-12-15',
+    isPublished: true,
+    slug: 'gallery-opens-new-exhibition-space',
+  },
+  {
+    _id: 'news_2',
+    title: {
+      en: 'Artist Spotlight: Nino Machavariani on Capturing the Caucasus',
+      ka: 'ხელოვანის პორტრეტი: ნინო მაჭავარიანი კავკასიის აღბეჭდვის შესახებ',
+    },
+    excerpt: {
+      en: 'In an exclusive interview, photographer Nino Machavariani shares her creative process and vision for her upcoming solo exhibition.',
+      ka: 'ექსკლუზიურ ინტერვიუში ფოტოგრაფი ნინო მაჭავარიანი შემოქმედებით პროცესს და მომავალი პერსონალური გამოფენის ხედვას გვიზიარებს.',
+    },
+    content: {
+      en: 'Nino Machavariani has spent the past decade documenting the breathtaking landscapes and intimate moments of daily life across the Caucasus region. Her work, characterized by a masterful use of natural light and a deep sensitivity to her subjects, has earned her recognition both locally and internationally.\n\nIn our conversation at the gallery, Nino reflected on her artistic journey: "Photography for me is about patience and presence. The Caucasus teaches you both — the mountains demand patience, and the people reward presence."\n\nHer upcoming solo exhibition at Gallery Fotoatelier will feature 40 previously unseen works from her travels through Tusheti, Svaneti, and the lesser-known valleys of eastern Georgia.\n\n"I want viewers to feel the wind, smell the pine, and hear the silence that exists in these places," she explained. "Each photograph is an invitation to slow down."',
+      ka: 'ნინო მაჭავარიანი ბოლო ათწლეულის განმავლობაში კავკასიის რეგიონის მომხიბვლელ პეიზაჟებსა და ყოველდღიური ცხოვრების ინტიმურ მომენტებს აღბეჭდავს.\n\nგალერეაში ჩვენი საუბრისას ნინო შემოქმედებით გზას იხსენებს: "ფოტოგრაფია ჩემთვის მოთმინებასა და თანაგანცდას ნიშნავს. კავკასია ორივეს გასწავლის."\n\nმისი მომავალი პერსონალური გამოფენა გალერეა ფოტოატელიეში 40 ადრე უნახავ ნამუშევარს წარმოადგენს თუშეთიდან, სვანეთიდან და აღმოსავლეთ საქართველოს ნაკლებად ცნობილი ხეობებიდან.',
+    },
+    coverImage: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1200&q=80',
+    publishedAt: '2025-11-28',
+    isPublished: true,
+    slug: 'artist-spotlight-nino-machavariani',
+  },
+  {
+    _id: 'news_3',
+    title: {
+      en: 'Gallery Fotoatelier at Tbilisi Art Fair 2025',
+      ka: 'გალერეა ფოტოატელიე თბილისის არტ ბაზრობა 2025-ზე',
+    },
+    excerpt: {
+      en: 'A recap of our participation at this year\'s Tbilisi Art Fair, where we presented works by five gallery artists.',
+      ka: 'წლევანდელ თბილისის არტ ბაზრობაზე ჩვენი მონაწილეობის მიმოხილვა, სადაც გალერეის ხუთი ხელოვანის ნამუშევრები წარვადგინეთ.',
+    },
+    content: {
+      en: 'Gallery Fotoatelier made a strong showing at the 2025 Tbilisi Art Fair, presenting a curated selection of works by five of our represented artists. The fair, held at the ExpoGeorgia exhibition center, drew collectors and art enthusiasts from across Europe and the Middle East.\n\nHighlights included Giorgi Beridze\'s abstract series "Fragments of Memory," which attracted significant collector interest, and Tamar Javakhishvili\'s portrait studies that were featured in the fair\'s official programming.\n\nThe gallery booth was designed as an immersive experience, with carefully controlled lighting that echoed our main exhibition space. Several works found new homes during the fair, and we established valuable connections with international galleries.\n\nWe look forward to an even bigger presence at next year\'s fair and thank all visitors who stopped by our booth.',
+      ka: 'გალერეა ფოტოატელიემ ძლიერი პრეზენტაცია გააკეთა 2025 წლის თბილისის არტ ბაზრობაზე, ჩვენი ხუთი ხელოვანის კურირებული ნამუშევრების წარდგენით.\n\nგამორჩეული იყო გიორგი ბერიძის აბსტრაქტული სერია "მეხსიერების ფრაგმენტები" და თამარ ჯავახიშვილის პორტრეტული კვლევები.\n\nგალერეის სტენდი იმერსიულ გამოცდილებად იყო დაპროექტებული. ბაზრობის განმავლობაში რამდენიმე ნამუშევარმა ახალი სახლი იპოვა და საერთაშორისო გალერეებთან ღირებული კავშირები დავამყარეთ.',
+    },
+    coverImage: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80',
+    publishedAt: '2025-10-10',
+    isPublished: true,
+    slug: 'gallery-at-tbilisi-art-fair-2025',
   },
 ];
 
